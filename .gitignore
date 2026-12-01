@@ -1,0 +1,8 @@
+node_modules
+dist
+*.tsbuildinfo
+*:Zone.Identifier
+.DS_Store
+# capturas de tela soltas usadas durante o design
+/*.png
+.playwright-mcp
