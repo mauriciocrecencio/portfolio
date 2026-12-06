@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gera o build e publica a pasta dist/ no branch gh-pages, que o GitHub Pages
-# serve em cv.mauriciotech.com.br. Cada publicação vira um commit novo em cima
+# serve em portfolio.mauriciotech.com.br. Cada publicação vira um commit novo em cima
 # do gh-pages, então não precisa de push forçado.
 #
 # O 404.html é uma cópia do index.html: assim o Pages entrega o app React em
