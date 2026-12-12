@@ -507,6 +507,85 @@ export const projects: Project[] = [
     tags: ['React', 'TypeScript', 'Tone.js', 'styled-components', 'React Router', 'Axios', 'Cypress'],
     featured: true,
   },
+  {
+    slug: 'giro',
+    index: '07',
+    title: 'Giro na Conta',
+    role: 'Mobile Developer',
+    hue: 85,
+    motif: 'brackets',
+    summary: {
+      pt: 'App Android para motoboy que mostra quanto sobrou de cada corre, por hora e por km, já sem gasolina e desgaste da moto.',
+      en: 'Android app for delivery riders that shows what is really left from each shift, per hour and per km, after fuel and bike wear.',
+    },
+    description: {
+      pt: 'App para motoboy e entregador saber quanto sobrou de verdade no fim do turno. A pessoa lança quanto ganhou em cada app e quantos km rodou, e o Giro desconta a gasolina, o desgaste da moto e os custos fixos na hora. Ele também cuida da manutenção: cada item tem seu intervalo, por km ou por tempo, e a tela inicial avisa quando a troca está chegando. Tudo fica no celular: sem cadastro, sem login e sem servidor.',
+      en: 'An app that lets delivery riders see what is really left at the end of a shift. You log what you earned on each platform and how many km you rode, and Giro takes off fuel, bike wear and fixed costs right away. It also looks after maintenance: every item has its own interval, by km or by time, and the home screen warns you when a change is due. Everything stays on the phone: no sign-up, no login, no server.',
+    },
+    year: '2026',
+    highlights: {
+      pt: [
+        'Lucro do dia já com gasolina, desgaste e gastos descontados, e quanto rendeu por hora e por km',
+        'Semana dia a dia em gráfico, com deslizar para trocar de semana e comparação entre plataformas',
+        'Manutenção por km, por tempo ou os dois — vale o que vencer primeiro — com alerta na tela inicial',
+        'Custos fixos, como aluguel da moto, seguro e celular, divididos só pelos dias trabalhados',
+        'Lançamento rápido com teclado próprio e cópia de segurança para levar ao celular novo',
+      ],
+      en: [
+        'The day\'s profit after fuel, wear and expenses, plus what it paid per hour and per km',
+        'The week day by day on a chart, swipe to change weeks, and platforms compared side by side',
+        'Maintenance by km, by time or both — whichever comes first — with an alert on the home screen',
+        'Fixed costs such as bike rental, insurance and phone split across working days only',
+        'Fast entry with a custom keypad, and a backup to move everything to a new phone',
+      ],
+    },
+    engineering: {
+      pt: [
+        'Cálculos de lucro, desgaste por km e próxima troca em funções puras, escritos com TDD',
+        'Dia de trabalho que vira às 5h: o turno que passa da meia-noite cai no dia em que começou',
+        'Rateio dos custos fixos pelo ritmo de dias trabalhados no mês, para o dia 1 não carregar o aluguel inteiro',
+        'Divisão por zero vira "—" com o motivo, nunca um número inventado',
+        'SQLite com migrations versionadas; a cópia de segurança restaura tudo numa transação e lê as colunas do esquema, não do arquivo',
+        'Design próprio inspirado em sinalização de trânsito, com alvos de toque grandes e revisão de acessibilidade',
+      ],
+      en: [
+        'Profit, wear-per-km and next-change maths in pure functions, written test-first',
+        'A working day that turns over at 5 a.m.: a shift past midnight lands on the day it started',
+        'Fixed costs spread by the month\'s pace of working days, so day 1 does not carry the whole rent',
+        'Division by zero becomes "—" with the reason, never a made-up number',
+        'SQLite with versioned migrations; backups restore everything in one transaction and take columns from the schema, not the file',
+        'Its own design inspired by road signage, with large touch targets and an accessibility pass',
+      ],
+    },
+    gallery: [
+      {
+        src: '/projects/giro/01-hoje.webp',
+        kind: 'mobile',
+        alt: { pt: 'Tela Hoje com o quanto sobrou no dia', en: 'Today screen with what was left for the day' },
+        caption: { pt: 'Hoje — quanto sobrou, por hora, por km e a conta do dia', en: 'Today — what was left, per hour, per km and the day\'s maths' },
+      },
+      {
+        src: '/projects/giro/02-historico.webp',
+        kind: 'mobile',
+        alt: { pt: 'Histórico da semana em gráfico de barras', en: 'Weekly history as a bar chart' },
+        caption: { pt: 'Histórico — a semana dia a dia e os turnos de cada dia', en: 'History — the week day by day and each day\'s shifts' },
+      },
+      {
+        src: '/projects/giro/03-moto.webp',
+        kind: 'mobile',
+        alt: { pt: 'Tela da moto com odômetro e itens de manutenção', en: 'Bike screen with odometer and maintenance items' },
+        caption: { pt: 'Moto — odômetro e a próxima troca de cada item', en: 'Bike — odometer and the next change for each item' },
+      },
+      {
+        src: '/projects/giro/04-lancar.webp',
+        kind: 'mobile',
+        alt: { pt: 'Menu de lançamento com turno, abastecer, gasto e consumo', en: 'Entry menu with shift, refuel, expense and fuel economy' },
+        caption: { pt: 'Lançar — turno, abastecimento, gasto ou consumo a um toque', en: 'Log — shift, fill-up, expense or economy in one tap' },
+      },
+    ],
+    tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Reanimated', 'Jest', 'AdMob', 'PostHog'],
+    featured: true,
+  },
 ]
 
 export const projectBySlug = (slug?: string) => projects.find(p => p.slug === slug)
