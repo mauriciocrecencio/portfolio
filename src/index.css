@@ -449,7 +449,7 @@ footer { position: relative; z-index: 1; }
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  filter: grayscale(1) contrast(1.05);
+  filter: contrast(1.05);
   transform: scale(1.25);
   animation: fig-img 1300ms var(--ease-out-expo) 620ms forwards;
 }
@@ -1036,20 +1036,21 @@ html.theme-vt::view-transition-new(root) { z-index: 2; }
 .diff-row.add { background: var(--add-tint); }
 .diff-row.add .diff-sign { color: var(--add); }
 .diff-row.add + .diff-row.add { margin-top: -1px; }
-.diff-strike { position: relative; width: fit-content; }
+.diff-strike {
+  position: relative;
+  display: inline;
+}
+@media (min-width: 640px) {
+  .diff-strike { display: inline-block; }
+}
 .diff-strike::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 55%;
-  height: max(2px, 0.06em);
-  background: var(--brand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 600ms var(--ease-out-expo) 350ms;
+  inset: 0;
+  background: linear-gradient(var(--brand), var(--brand)) no-repeat 0 55% / 0% max(2px, 0.06em);
+  transition: background-size 600ms var(--ease-out-expo) 350ms;
 }
-.is-visible .diff-strike::after { transform: scaleX(1); }
+.is-visible .diff-strike::after { background-size: 100% max(2px, 0.06em); }
 .diff-row.add .diff-text {
   clip-path: inset(0 100% 0 0);
   transition: clip-path 700ms var(--ease-out-expo) calc(700ms + var(--d, 0ms));
@@ -1096,7 +1097,10 @@ html.theme-vt::view-transition-new(root) { z-index: 2; }
   gap: 8px 24px;
 }
 @media (min-width: 768px) {
-  .caps { grid-template-columns: repeat(3, 1fr); }
+  .caps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .caps { grid-template-columns: repeat(4, 1fr); }
 }
 .cap { padding-top: 22px; padding-bottom: 22px; }
 .cap-title {

@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal'
 import LocalTime from '../components/LocalTime'
 import KineticName from '../components/KineticName'
 import ProjectStack from '../components/ProjectStack'
+import ProjectCarousel from '../components/ProjectCarousel'
 import PrincipleDiff from '../components/PrincipleDiff'
 import CopyEmail from '../components/CopyEmail'
 import TechCarousel from '../components/TechCarousel'
@@ -40,7 +41,7 @@ export default function Home() {
 
         <div className="hero-body">
           <figure className="hero-fig" aria-hidden="true">
-            <img src="https://github.com/mauriciocrecencio.png" alt="" />
+            <img src="/mauricio.webp" alt="" />
             <figcaption>Fig. 01</figcaption>
           </figure>
           <p className="hero-statement enter" style={{ animationDelay: '700ms' }}>
@@ -74,7 +75,10 @@ export default function Home() {
             {h.allProjects} <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </Reveal>
-        <ProjectStack items={projects} />
+        <ProjectCarousel items={projects} />
+        <div className="hidden md:block">
+          <ProjectStack items={projects} />
+        </div>
       </section>
 
       {/* ───────────── 02 · Principle ───────────── */}

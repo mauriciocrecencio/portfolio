@@ -17,7 +17,7 @@ export default function Sidebar() {
         <div className="relative">
           <div className="h-28 w-28 overflow-hidden rounded-full ring-2 ring-accent/20 ring-offset-2 ring-offset-bg-sidebar">
             <img
-              src="https://github.com/mauriciocrecencio.png"
+              src="/mauricio.webp"
               alt="Mauricio Crecencio"
               className="h-full w-full object-cover"
             />
