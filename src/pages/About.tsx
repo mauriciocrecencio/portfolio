@@ -1,16 +1,9 @@
-import { ArrowUpRight, Award, Briefcase, GraduationCap } from 'lucide-react'
+import { ArrowUpRight, Award, GraduationCap } from 'lucide-react'
+import ExperienceTimeline from '../components/ExperienceTimeline'
 import Reveal from '../components/Reveal'
 import SectionTitle from '../components/SectionTitle'
 import TechCarousel from '../components/TechCarousel'
 import { useApp } from '../context/AppContext'
-
-const experience = [
-  { role: { pt: 'Desenvolvedor Full Stack Sênior', en: 'Senior Full Stack Developer' }, company: 'Ademicon', url: 'https://www.ademicon.com.br', logo: '/companies/ademicon.webp', period: { pt: 'Jun/2026 — Presente', en: 'Jun/2026 — Present' }, current: true },
-  { role: { pt: 'Engenheiro de Software Pleno', en: 'Mid Software Engineer' }, company: 'EBANX', url: 'https://www.ebanx.com', logo: '/companies/ebanx.webp', period: { pt: 'Out/2024 — Abr/2026', en: 'Oct/2024 — Apr/2026' }, current: false },
-  { role: { pt: 'Analista de Sistemas Pleno', en: 'Mid Systems Analyst' }, company: 'Fábrica do Livro', url: 'https://www.fabricadolivro.com.br', logo: '/companies/fabrica-do-livro.webp', period: { pt: 'Jan/2024 — Jun/2024', en: 'Jan/2024 — Jun/2024' }, current: false },
-  { role: { pt: 'Desenvolvedor Ruby on Rails', en: 'Ruby on Rails Developer' }, company: 'Nayax', url: 'https://www.nayax.com', logo: '/companies/nayax.webp', period: { pt: 'Set/2023 — Dez/2023', en: 'Sep/2023 — Dec/2023' }, current: false },
-  { role: { pt: 'Desenvolvedor Front-end', en: 'Front-end Developer' }, company: 'Riachuelo', url: 'https://www.riachuelo.com.br', logo: '/companies/riachuelo.webp', period: { pt: 'Jun/2021 — Dez/2022', en: 'Jun/2021 — Dec/2022' }, current: false },
-]
 
 const education = [
   { degree: { pt: 'Bacharelado em Ciência da Computação', en: 'Bachelor in Computer Science' }, school: 'Universidade Positivo', year: '2028' },
@@ -82,40 +75,7 @@ export default function About() {
       {/* Experience */}
       <section>
         <SectionTitle eyebrow={t.about.experienceEyebrow}>{t.about.experienceTitle}</SectionTitle>
-        <div className="card card-lg !p-0 divide-y divide-line">
-          {experience.map((exp, i) => (
-            <Reveal
-              key={exp.company}
-              delay={i * 80}
-              className="flex items-start gap-5 p-7"
-            >
-              {exp.logo ? (
-                <img src={exp.logo} alt={`Logo ${exp.company}`} width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-line bg-white object-contain" />
-              ) : (
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-50 text-ink-500">
-                  <Briefcase size={17} />
-                </div>
-              )}
-              <div className="flex flex-1 flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-[17px] font-semibold tracking-tight text-ink">{exp.role[lang]}</h3>
-                  {exp.url ? (
-                    <a href={exp.url} target="_blank" rel="noreferrer" className="mt-0.5 inline-flex items-center gap-1 text-[15px] text-brand-deep hover:underline">
-                      {exp.company}
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ) : (
-                    <p className="mt-0.5 text-[15px] text-brand-deep">{exp.company}</p>
-                  )}
-                </div>
-                <span className="tag">
-                  {exp.current && <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-brand" />}
-                  {exp.period[lang]}
-                </span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <ExperienceTimeline />
       </section>
 
       {/* Education */}
